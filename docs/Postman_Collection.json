@@ -1,0 +1,328 @@
+{
+  "info": {
+    "name": "Airline DataOps - Prefect Cloud API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "account_id",
+      "value": ""
+    },
+    {
+      "key": "workspace_id",
+      "value": ""
+    },
+    {
+      "key": "api_key",
+      "value": ""
+    },
+    {
+      "key": "flow_name",
+      "value": "airline-satisfaction-dataops"
+    },
+    {
+      "key": "deployment_name",
+      "value": "every-2-minutes"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get flow by name",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/flows/name/{{flow_name}}",
+          "host": [
+            "https://api.prefect.cloud"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "{{account_id}}",
+            "workspaces",
+            "{{workspace_id}}",
+            "flows",
+            "name",
+            "{{flow_name}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Get deployment by name",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/deployments/name/{{flow_name}}/{{deployment_name}}",
+          "host": [
+            "https://api.prefect.cloud"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "{{account_id}}",
+            "workspaces",
+            "{{workspace_id}}",
+            "deployments",
+            "name",
+            "{{flow_name}}",
+            "{{deployment_name}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Recent flow runs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/flow_runs/filter",
+          "host": [
+            "https://api.prefect.cloud"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "{{account_id}}",
+            "workspaces",
+            "{{workspace_id}}",
+            "flow_runs",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Flow run count",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/flow_runs/count",
+          "host": [
+            "https://api.prefect.cloud"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "{{account_id}}",
+            "workspaces",
+            "{{workspace_id}}",
+            "flow_runs",
+            "count"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Recent task runs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/task_runs/filter",
+          "host": [
+            "https://api.prefect.cloud"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "{{account_id}}",
+            "workspaces",
+            "{{workspace_id}}",
+            "task_runs",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sort\": \"EXPECTED_START_TIME_DESC\",\n  \"limit\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Latest logs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/logs/filter",
+          "host": [
+            "https://api.prefect.cloud"
+          ],
+          "path": [
+            "api",
+            "accounts",
+            "{{account_id}}",
+            "workspaces",
+            "{{workspace_id}}",
+            "logs",
+            "filter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sort\": \"TIMESTAMP_DESC\",\n  \"limit\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. NEGATIVE TEST - unknown flow (expect 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/flows/name/does-not-exist"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
