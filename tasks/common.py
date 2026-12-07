@@ -12,7 +12,10 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(HERE, "..", "data", "train.csv")
 OUTPUT_DIR = os.path.join(HERE, "..", "output")
+PROCESSED_DIR = os.path.join(HERE, "..", "data", "processed")
+CLEAN_PATH = os.path.join(PROCESSED_DIR, "clean.csv")   # written by Imputation, read by tasks 3-10
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.makedirs(PROCESSED_DIR, exist_ok=True)
 
 TARGET = "satisfaction"
 # Rows used by the pipeline. The raw file has ~104k rows; a fixed random sample
@@ -38,7 +41,7 @@ def get_logger(name: str) -> logging.Logger:
 
 
 def load_raw(path: str = DATA_PATH) -> pd.DataFrame:
-    """Load the raw CSV (drops only the unnamed index column and the id)."""
+    """Load train.csv, dropping the unnamed index column and the id."""
     df = pd.read_csv(path)
     df = df.drop(columns=[c for c in df.columns if c.startswith("Unnamed") or c == "id"])
     return df
@@ -59,6 +62,23 @@ def impute_numeric(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def save_clean(df: pd.DataFrame) -> str:
+    """Persist the cleaned dataset produced by the Imputation task."""
+    
+    tmp = CLEAN_PATH + ".tmp"
+    df.to_csv(tmp, index=False)
+    os.replace(tmp, CLEAN_PATH)
+    return CLEAN_PATH
+
+
 def load_clean() -> pd.DataFrame:
-    """Sampled + imputed dataframe -- what every downstream task works on."""
-    return impute_numeric(sample(load_raw()))
+    """Read the cleaned data produced by the Imputation task.
+
+    Tasks 3-10 depend on this file, so the Imputation task must run first
+    (the Prefect flow guarantees that order).
+    """
+    if not os.path.exists(CLEAN_PATH):
+        raise FileNotFoundError(
+            f"{CLEAN_PATH} not found. Run the Imputation task first: python Imputation.py"
+        )
+    return pd.read_csv(CLEAN_PATH)
