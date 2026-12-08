@@ -142,7 +142,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 5\n}",
+          "raw": "{\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\"\n        ]\n      }\n    }\n  },\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 5\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -189,7 +189,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\"\n        ]\n      }\n    }\n  }\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -308,9 +308,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/flows/name/does-not-exist"
-        }
+        "url": "https://api.prefect.cloud/api/accounts/{{account_id}}/workspaces/{{workspace_id}}/flows/name/does-not-exist"
       },
       "event": [
         {
