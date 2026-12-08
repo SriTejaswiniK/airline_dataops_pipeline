@@ -21,7 +21,7 @@ TARGET = "satisfaction"
 # Rows used by the pipeline. The raw file has ~104k rows; a fixed random sample
 # keeps every scheduled run well inside the 2-minute interval.
 # Set to None to use the full file.
-SAMPLE_SIZE = 30000
+SAMPLE_SIZE = None
 RANDOM_STATE = 42
 
 NUMERIC_COLS = ["Age", "Flight Distance", "Departure Delay in Minutes", "Arrival Delay in Minutes"]
